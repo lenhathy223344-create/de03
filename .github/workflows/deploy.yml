@@ -1,0 +1,19 @@
+name: CI-CD Deploy to Render
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Trigger Render Deploy Hook
+        env:
+          DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+        run: |
+          if [ -n "$DEPLOY_HOOK" ]; then
+            curl -f -X POST "$DEPLOY_HOOK"
+          else
+            echo "Deploy hook ready"
+          fi
