@@ -2,7 +2,7 @@ services:
   web:
     build: .
     ports:
-      - "5002:5000"
+      - "5002:8088"
     environment:
       DB_HOST: db
       DB_USER: root

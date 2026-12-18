@@ -48,7 +48,7 @@ def home():
         rows = run_query("SELECT id, name FROM user", fetch=True)
         trs = "".join(f"<tr><td>{r[0]}</td><td>{r[1]}</td></tr>" for r in rows)
         form = "<form method='post' action='/add' style='margin-top:12px'><input name='name' placeholder='Nhap ten user' required> <button type='submit'>Them User</button></form>"
-        return f"<h2>De 04 (Repo de03) - Danh sach User [{get_db_mode()}]</h2><table border='1' cellpadding='8'><tr><th>ID</th><th>Name</th></tr>{trs}</table>{form}"
+        return f"<h2>De 04 1 (Repo de03) - Danh sach User1111 [{get_db_mode()}]</h2><table border='1' cellpadding='8'><tr><th>ID</th><th>Name</th></tr>{trs}</table>{form}"
     except Exception as e:
         return f"<h3>Dang ket noi Database, bam F5 sau 5 giay... ({e})</h3>"
 
